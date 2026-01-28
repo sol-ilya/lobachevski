@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лобачевская геометрия — интерактив</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="toolbar__group">
+        <label class="toolbar__label">Инструмент</label>
+        <button data-tool="select" class="tool-button is-active">Выбор/перемещение</button>
+        <button data-tool="point" class="tool-button">Точка</button>
+        <button data-tool="line" class="tool-button">Прямая</button>
+        <button data-tool="ray" class="tool-button">Луч</button>
+        <button data-tool="segment" class="tool-button">Отрезок</button>
+        <button data-tool="perpendicular" class="tool-button">Перпендикуляр</button>
+        <button data-tool="bisector" class="tool-button">Биссектриса</button>
+        <button data-tool="perpBisector" class="tool-button">Серединный перп.</button>
+        <button data-tool="circle" class="tool-button">Окружность</button>
+        <button data-tool="polygon" class="tool-button">Многоугольник</button>
+        <button data-tool="measure" class="tool-button">Измерение</button>
+      </div>
+      <div class="toolbar__group">
+        <label class="toolbar__label">Модель</label>
+        <select id="modelSelect" class="toolbar__select">
+          <option value="poincareDisk">Пуанкаре (круг)</option>
+          <option value="poincareHalf">Пуанкаре (верхняя полуплоскость)</option>
+          <option value="klein">Клейн</option>
+          <option value="hyperboloid">Гиперболоид (Минковский)</option>
+        </select>
+      </div>
+      <div class="toolbar__group">
+        <label class="toolbar__label">Подсказка</label>
+        <div id="hint" class="toolbar__hint">Кликните на поле, чтобы добавить объект.</div>
+      </div>
+    </header>
+    <main class="workspace">
+      <canvas id="canvas"></canvas>
+      <aside class="sidebar">
+        <h2>Объекты</h2>
+        <ul id="objectList" class="object-list"></ul>
+        <h2>Измерения</h2>
+        <ul id="measurementList" class="object-list"></ul>
+      </aside>
+    </main>
+    <footer class="statusbar">
+      <div>Колесо мыши — масштаб, Drag — панорама.</div>
+      <div id="status">Масштаб: 1.00</div>
+    </footer>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
